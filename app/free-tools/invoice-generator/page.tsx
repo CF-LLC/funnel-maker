@@ -7,6 +7,7 @@ import { getFreeTool, freeToolPath } from '@/lib/free-tools/registry'
 const tool = getFreeTool('invoice-generator')!
 
 export const metadata: Metadata = pageMeta({ title: tool.title, description: tool.description, path: freeToolPath(tool.slug) })
+export const revalidate = 60
 
 export default function Page() {
   return (

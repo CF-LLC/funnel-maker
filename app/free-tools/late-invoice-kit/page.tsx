@@ -8,6 +8,7 @@ import { getFreeTool, freeToolPath } from '@/lib/free-tools/registry'
 const tool = getFreeTool('late-invoice-kit')!
 
 export const metadata: Metadata = pageMeta({ title: tool.title, description: tool.description, path: freeToolPath(tool.slug), absoluteTitle: true })
+export const revalidate = 60
 
 export default function Page() {
   return (

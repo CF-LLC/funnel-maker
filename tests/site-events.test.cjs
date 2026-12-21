@@ -94,6 +94,12 @@ test('every free tool has an honest upgrade card with the locked prices', () => 
     assert.notEqual(u.toolName, 'Each tool', t.slug)
     assert.match(u.priceNote, /\$12\/mo or \$99\/yr/); assert.match(u.priceNote, /\$29\/mo or \$249\/yr/)
     assert.ok(!/24 ?h|hours/i.test(u.body + u.priceNote))
+    assert.ok(!/free trial/i.test(u.priceNote), `${t.slug} must not mention a trial unless trial_public is on`)
+    const withTrial = upgradeFor(t.slug, true)
+    assert.match(withTrial.priceNote, /\$12\/mo or \$99\/yr/); assert.match(withTrial.priceNote, /\$29\/mo or \$249\/yr/)
+    assert.match(withTrial.priceNote, /7-day free trial/)
+    assert.match(withTrial.priceNote, /Card required up front/)
+    assert.match(withTrial.priceNote, /Yearly plans are billed right away/)
   }
   assert.equal(upgradeFor('late-invoice-kit').toolName, 'Invoices')
 })
