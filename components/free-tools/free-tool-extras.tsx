@@ -7,7 +7,7 @@ import { CAPTURE_CONSENT_TEXT } from '@/lib/capture/core'
 import { upgradeFor } from '@/lib/free-tools/upgrade'
 
 /** Wraps a free tool: counts the first real use (once per page load), then shows the Save/Upgrade card and the optional email box. */
-export function FreeToolExtras({ slug, children, trial = false }: { slug: string; children: React.ReactNode; trial?: boolean }) {
+export function FreeToolExtras({ slug, children }: { slug: string; children: React.ReactNode }) {
   const box = useRef<HTMLDivElement>(null)
   const [used, setUsed] = useState(false)
   useEffect(() => {
@@ -25,22 +25,22 @@ export function FreeToolExtras({ slug, children, trial = false }: { slug: string
     <>
       <div ref={box}>{children}</div>
       <div className="mx-auto mt-10 grid max-w-4xl gap-4 md:grid-cols-2">
-        <UpgradeCard slug={slug} highlight={used} trial={trial} />
+        <UpgradeCard slug={slug} highlight={used} />
         <EmailCapture slug={slug} />
       </div>
     </>
   )
 }
 
-export function UpgradeCard({ slug, highlight, trial = false }: { slug: string; highlight?: boolean; trial?: boolean }) {
-  const u = upgradeFor(slug, trial)
+export function UpgradeCard({ slug, highlight }: { slug: string; highlight?: boolean }) {
+  const u = upgradeFor(slug)
   return (
     <section aria-labelledby="save-h" data-testid="upgrade-card" className={`rounded-2xl border p-5 ${highlight ? 'border-emerald-400/40 bg-emerald-400/[0.06]' : 'border-white/10 bg-white/[0.03]'}`}>
       <h2 id="save-h" className="text-lg font-bold text-white">{u.heading}</h2>
       <p className="mt-2 text-sm text-zinc-300">{u.body}</p>
       <p className="mt-2 text-sm text-zinc-400">{u.priceNote}</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <Link href="/auth/register" onClick={() => trackEvent('upgrade_clicked', { tool: slug, plan: 'signup' })} className="inline-flex min-h-[44px] items-center rounded-md bg-white px-4 font-bold text-black hover:bg-zinc-200">{trial ? 'Start 7-day free trial' : 'Create an account'}</Link>
+        <Link href="/auth/register" onClick={() => trackEvent('upgrade_clicked', { tool: slug, plan: 'signup' })} className="inline-flex min-h-[44px] items-center rounded-md bg-white px-4 font-bold text-black hover:bg-zinc-200">Start 7-day free trial</Link>
         <Link href="/pricing" onClick={() => trackEvent('upgrade_clicked', { tool: slug, plan: 'pricing' })} className="inline-flex min-h-[44px] items-center rounded-md border border-white/20 px-4 font-semibold text-white hover:bg-white/10">See pricing</Link>
       </div>
     </section>
