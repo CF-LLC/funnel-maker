@@ -40,7 +40,7 @@ export function UpgradeCard({ slug, highlight }: { slug: string; highlight?: boo
       <p className="mt-2 text-sm text-zinc-300">{u.body}</p>
       <p className="mt-2 text-sm text-zinc-400">{u.priceNote}</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <Link href="/auth/register" onClick={() => trackEvent('upgrade_clicked', { tool: slug, plan: 'signup' })} className="inline-flex min-h-[44px] items-center rounded-md bg-white px-4 font-bold text-black hover:bg-zinc-200">Create an account</Link>
+        <Link href="/auth/register" onClick={() => trackEvent('upgrade_clicked', { tool: slug, plan: 'signup' })} className="inline-flex min-h-[44px] items-center rounded-md bg-white px-4 font-bold text-black hover:bg-zinc-200">Start 7-day free trial</Link>
         <Link href="/pricing" onClick={() => trackEvent('upgrade_clicked', { tool: slug, plan: 'pricing' })} className="inline-flex min-h-[44px] items-center rounded-md border border-white/20 px-4 font-semibold text-white hover:bg-white/10">See pricing</Link>
       </div>
     </section>

@@ -93,6 +93,9 @@ test('every free tool has an honest upgrade card with the locked prices', () => 
     const u = upgradeFor(t.slug)
     assert.notEqual(u.toolName, 'Each tool', t.slug)
     assert.match(u.priceNote, /\$12\/mo or \$99\/yr/); assert.match(u.priceNote, /\$29\/mo or \$249\/yr/)
+    assert.match(u.priceNote, /7-day free trial/)
+    assert.match(u.priceNote, /Card required up front/)
+    assert.match(u.priceNote, /Yearly plans are billed right away/)
     assert.ok(!/24 ?h|hours/i.test(u.body + u.priceNote))
   }
   assert.equal(upgradeFor('late-invoice-kit').toolName, 'Invoices')

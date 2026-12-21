@@ -1,3 +1,5 @@
+import { TRIAL_NOTE } from '@/lib/trial/copy'
+
 // Honest "Save this / Upgrade" copy per free tool: which paid SaaS Nation tool it maps to. No prices here beyond the locked ones.
 const MAP: Record<string, { toolName: string; heading: string; body: string }> = {
   'invoice-generator': { toolName: 'Invoices', heading: 'Save invoices and get paid online', body: 'Invoices keeps your clients and invoices in one place, so you can resend, track and mark them paid instead of starting over each time.' },
@@ -10,9 +12,11 @@ const MAP: Record<string, { toolName: string; heading: string; body: string }> =
 export function upgradeFor(slug: string) {
   const u = MAP[slug] ?? { toolName: 'Each tool', heading: 'Save your work with SaaS Nation', body: 'A SaaS Nation account keeps your work saved in one place.' }
   // Link-in-bio isn't sold alone: it comes with any paid tool.
-  const priceNote = u.toolName === 'Link-in-bio'
+  const prices = u.toolName === 'Link-in-bio'
     ? 'Link-in-bio is included with any paid tool ($12/mo or $99/yr each). All Access (every tool): $29/mo or $249/yr. This free tool stays free.'
     : `${u.toolName}: $12/mo or $99/yr. All Access (every tool): $29/mo or $249/yr. This free tool stays free.`
+  // Same trial sentence as /pricing (TRIAL_NOTE).
+  const priceNote = `${prices} ${TRIAL_NOTE}`
   return { ...u, priceNote }
 }
 export const UPGRADE_SLUGS = Object.keys(MAP)

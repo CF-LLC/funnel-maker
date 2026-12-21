@@ -19,6 +19,9 @@ test('trial wording is gated behind the trial_public runtime flag (default off m
   assert.match(read('app/pricing/page.tsx'), /isFeatureEnabled\(TRIAL_FLAG\)/)
   assert.match(read('components/pricing-plans.tsx'), /\{trial && <p data-trial-note/)
   for (const p of ['app/terms/page.tsx', 'app/refund/page.tsx']) { const s = read(p); assert.match(s, /isFeatureEnabled\(TRIAL_FLAG\)/); assert.match(s, /\{trial && /) }
+  assert.match(read('components/free-tools/free-tool-extras.tsx'), /Start 7-day free trial/)
+  assert.match(read('lib/free-tools/upgrade.ts'), /TRIAL_NOTE/)
+  assert.ok(!/Create an account/.test(read('components/free-tools/free-tool-extras.tsx')))
   // No ungated trial claim anywhere in public pages
   for (const p of ['app/pricing/page.tsx', 'app/terms/page.tsx', 'app/refund/page.tsx', 'components/pricing-plans.tsx', 'lib/og/pages.ts', 'lib/landing/registry.ts']) {
     const s = read(p).replace(/\{trial && [^\n]*/g, '').replace(/trial \? '[^']*'/g, '')
