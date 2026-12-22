@@ -22,8 +22,16 @@ test('trial wording is gated behind the trial_public runtime flag (default off m
   assert.match(read('components/free-tools/free-tool-extras.tsx'), /Start 7-day free trial/)
   assert.match(read('lib/free-tools/upgrade.ts'), /TRIAL_NOTE/)
   assert.ok(!/Create an account/.test(read('components/free-tools/free-tool-extras.tsx')))
+  // Homepage price + sign-up page reuse the same TRIAL_NOTE, gated by trial_public.
+  assert.match(read('app/page.tsx'), /isFeatureEnabled\(TRIAL_FLAG\)/)
+  assert.match(read('app/page.tsx'), /\{trial && <p data-trial-note[\s\S]*TRIAL_NOTE/)
+  assert.match(read('lib/home/v2.ts'), /TRIAL_NOTE/)
+  assert.match(read('components/home/v2/home-v2.tsx'), /data-trial-note/)
+  assert.match(read('app/auth/register/page.tsx'), /isFeatureEnabled\(TRIAL_FLAG\)/)
+  assert.match(read('components/auth/register-form.tsx'), /\{trial && \(/)
+  assert.match(read('components/auth/register-form.tsx'), /TRIAL_NOTE/)
   // No ungated trial claim anywhere in public pages
-  for (const p of ['app/pricing/page.tsx', 'app/terms/page.tsx', 'app/refund/page.tsx', 'components/pricing-plans.tsx', 'lib/og/pages.ts', 'lib/landing/registry.ts']) {
+  for (const p of ['app/pricing/page.tsx', 'app/terms/page.tsx', 'app/refund/page.tsx', 'components/pricing-plans.tsx', 'lib/og/pages.ts', 'lib/landing/registry.ts', 'app/page.tsx', 'app/auth/register/page.tsx', 'components/auth/register-form.tsx', 'components/home/v2/home-v2.tsx']) {
     const s = read(p).replace(/\{trial && [^\n]*/g, '').replace(/trial \? '[^']*'/g, '')
     assert.ok(!/free trial/i.test(s), p)
   }

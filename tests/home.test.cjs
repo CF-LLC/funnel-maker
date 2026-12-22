@@ -27,6 +27,10 @@ test('social proof slot renders nothing while empty (and the shipped data is emp
 test('home price line matches the pricing constants', () => {
   const { HOME_PRICE_LINE } = jiti('../lib/home/pricing-line.ts')
   assert.equal(HOME_PRICE_LINE, 'Any tool $12/mo or $99/yr · All Access $29/mo or $249/yr')
+  const page = read('app/page.tsx')
+  assert.match(page, /data-price-line/)
+  assert.match(page, /TRIAL_NOTE/)
+  assert.match(page, /\{trial && <p data-trial-note/)
 })
 
 test('home page: free tools strip, one main CTA, flag-aware tool list, no repeated rows', () => {

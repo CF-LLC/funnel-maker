@@ -48,13 +48,13 @@ test('email code: signInWithOtp (shouldCreateUser only for signup) + verifyOtp t
   assert.match(s, /trackEvent\('signup_completed'/)
 })
 test('login + register render both new options', () => {
-  for (const f of ['app/auth/login/page.tsx', 'app/auth/register/page.tsx']) {
-    const s = read(f)
+  const register = read('app/auth/register/page.tsx') + read('components/auth/register-form.tsx')
+  for (const s of [read('app/auth/login/page.tsx'), register]) {
     assert.match(s, /<GoogleButton mode=/)
     assert.match(s, /<EmailCodeSignIn mode=/)
   }
   assert.match(read('app/auth/login/page.tsx'), /<EmailCodeSignIn mode="login"/)
-  assert.match(read('app/auth/register/page.tsx'), /<EmailCodeSignIn mode="signup"/)
+  assert.match(register, /<EmailCodeSignIn mode="signup"/)
 })
 test('callback: ensure-profile for every path + server signup_completed for oauth/otp_signup only', () => {
   const s = read('app/auth/callback/route.ts')

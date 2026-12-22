@@ -54,6 +54,7 @@ export function HomeV2({ flags, trial }: { flags: Record<string, boolean>; trial
       <section className="mx-auto max-w-5xl px-4 py-12" data-price-line>
         <p className="text-xl font-bold">{price.head}</p>
         <p className="mt-2 text-zinc-300">{price.body}</p>
+        {price.note && <p data-trial-note className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">{price.note}</p>}
         <Link href="/pricing" className="mt-4 inline-block font-semibold text-emerald-300 hover:underline">See pricing →</Link>
       </section>
 

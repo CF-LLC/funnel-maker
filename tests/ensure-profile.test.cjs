@@ -41,7 +41,7 @@ test('ensureProfile creates a missing row once and never overwrites', async () =
 })
 
 test('register page no longer writes tables from the client and handles no-session signups', () => {
-  const s = read('app/auth/register/page.tsx')
+  const s = read('app/auth/register/page.tsx') + read('components/auth/register-form.tsx')
   assert.ok(!s.includes(".from('users')"))
   assert.ok(!s.includes(".from('subscriptions')"))
   assert.ok(s.includes('!data.session'))
