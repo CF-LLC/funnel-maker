@@ -60,9 +60,13 @@ test('"six free tools" matches the real free tool list', () => {
 })
 
 test('pricing is the locked constants', () => {
+  const { TRIAL_NOTE } = jiti('../lib/trial/copy.ts')
   const p = v2.pricingLine(true)
   assert.match(p.head, /\$29\/mo or \$249\/yr/)
   assert.match(p.body, /\$12\/mo or \$99\/yr/)
+  assert.equal(p.note, TRIAL_NOTE)
+  assert.match(p.note, /Card required up front/)
+  assert.equal(v2.pricingLine(false).note, '')
   assert.doesNotMatch(v2.pricingLine(false).body, /trial/)
 })
 

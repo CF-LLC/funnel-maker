@@ -2,6 +2,7 @@
 // Gated by the GLOBAL runtime flag `homepage_v2` (public.feature_flags, default off) or the preview param `/?hp=2`.
 import { landingPath } from '@/lib/landing/registry'
 import { ALL_ACCESS_PRICE, TOOL_PRICE } from '@/lib/plans'
+import { TRIAL_NOTE } from '@/lib/trial/copy'
 
 export const HOMEPAGE_V2_FLAG = 'homepage_v2'
 export const HOMEPAGE_V2_PREVIEW_PATH = '/home-v2'
@@ -48,7 +49,9 @@ export const FITS = [
 
 export const pricingLine = (trial: boolean) => ({
   head: `All Access: ${ALL_ACCESS_PRICE.monthly}/mo or ${ALL_ACCESS_PRICE.yearly}/yr. Every tool, plus each new one.`,
-  body: `Or any single tool for ${TOOL_PRICE.monthly}/mo or ${TOOL_PRICE.yearly}/yr.${trial ? " Monthly plans start with a 7-day free trial (card required, cancel before day 7 and you're not charged)." : ''} 14-day money-back guarantee. No free plan.`,
+  body: `Or any single tool for ${TOOL_PRICE.monthly}/mo or ${TOOL_PRICE.yearly}/yr. 14-day money-back guarantee. No free plan.`,
+  // Same trial sentence as /pricing and the free-tool upgrade cards (TRIAL_NOTE).
+  note: trial ? TRIAL_NOTE : '',
 })
 
 export const faqs = (trial: boolean): [string, string][] => [
