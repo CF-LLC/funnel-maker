@@ -58,7 +58,7 @@ test('editors: picker only when crmClients given (flag off = unchanged); manual 
 test('"Clients" rename: tool, nav, pricing, /crm headings; URL unchanged', () => {
   const t = read('tools/crm/tool.ts')
   assert.match(t, /name: 'Clients'/); assert.match(t, /label: 'Clients', href: '\/crm'/)
-  assert.match(read('components/pricing-plans.tsx'), /\{ id: 'crm', name: 'Clients' \}/)
+  assert.match(read('lib/pricing-single.ts'), /\{ id: 'crm', name: 'Clients' \}/)
   assert.match(read('app/crm/layout.tsx'), /title: 'Clients · SaaS Nation'/)
-  for (const f of ['tools/crm/tool.ts', 'components/pricing-plans.tsx', 'app/crm/layout.tsx', 'app/pricing/page.tsx', 'components/crm/contact-list.tsx']) assert.doesNotMatch(read(f), /Client list/)
+  for (const f of ['tools/crm/tool.ts', 'lib/pricing-single.ts', 'components/pricing-plans.tsx', 'app/crm/layout.tsx', 'app/pricing/page.tsx', 'components/crm/contact-list.tsx']) assert.doesNotMatch(read(f), /Client list/)
 })

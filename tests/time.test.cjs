@@ -93,6 +93,6 @@ test('registry: tool id time, route /time, launch flag timetracking (runtime tim
   assert.equal(R.LAUNCH_FLAGS.timetracking, false)
   assert.ok(!R.publicTools().some((x) => x.id === 'time')); assert.ok(R.publicTools({ ...R.LAUNCH_FLAGS, timetracking: true }).some((x) => x.id === 'time'))
   assert.ok(R.isProtectedPath('/time'))
-  assert.match(read('components/pricing-plans.tsx'), /FLAG_OF: Partial<Record<string, string>> = \{ time: 'timetracking' \}/)
+  assert.match(read('lib/pricing-single.ts'), /FLAG_OF: Partial<Record<string, string>> = \{ time: 'timetracking' \}/)
   assert.match(read('lib/plans.ts'), /time: \{ monthly: process\.env\.NEXT_PUBLIC_STRIPE_LINK_TIME_MONTHLY, yearly: process\.env\.NEXT_PUBLIC_STRIPE_LINK_TIME_YEARLY \}/)
 })

@@ -6,27 +6,7 @@ import Link from 'next/link'
 import { Check } from 'lucide-react'
 import { createClient } from '@/lib/supabase'
 import { ALL_ACCESS_PRICE, TOOL_PRICE, paymentLinkUrl, type Billing, type SoldKey } from '@/lib/plans'
-
-// Main tools first (same order as MAIN_TOOL_IDS), then the rest.
-const SINGLE: { id: Exclude<SoldKey, 'all'>; name: string }[] = [
-  { id: 'dataremoval', name: 'Data Removal' }, { id: 'crm', name: 'Clients' },
-  { id: 'emaillist', name: 'Email list' }, { id: 'downloads', name: 'Digital downloads' },
-  { id: 'funnels', name: 'Funnels' }, { id: 'invoices', name: 'Invoices' }, { id: 'forms', name: 'Forms' },
-  { id: 'proposals', name: 'Proposals' }, { id: 'testimonials', name: 'Testimonials' }, { id: 'booking', name: 'Booking' },
-  { id: 'portal', name: 'Client portal' }, { id: 'changelog', name: 'Change log' }, { id: 'approvals', name: 'Approval link' },
-  { id: 'time', name: 'Time tracking' },
-  { id: 'expenses', name: 'Expenses' },
-  { id: 'reports', name: 'Report kit' },
-  { id: 'paid', name: 'Paid?' },
-]
-
-/** Pre-launch tools appear in the Single dropdown only when their launch flag (<id>_public / NEXT_PUBLIC_<ID>_ENABLED) is on. */
-const GATED: readonly string[] = ['crm', 'emaillist', 'downloads', 'portal', 'approvals', 'changelog', 'time', 'expenses', 'reports', 'paid']
-/** Tools whose launch flag key differs from their id. */
-const FLAG_OF: Partial<Record<string, string>> = { time: 'timetracking' }
-export function singleTools(flags: Partial<Record<string, boolean>> = {}) {
-  return SINGLE.filter((t) => !GATED.includes(t.id) || flags[FLAG_OF[t.id] || t.id])
-}
+import { defaultSingleToolId, singleTools } from '@/lib/pricing-single'
 
 function listNames(names: string[]) {
   return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} or ${names[names.length - 1]}`
@@ -35,9 +15,10 @@ function listNames(names: string[]) {
 export function PricingPlans({ flags = {}, trial = false }: { flags?: Partial<Record<string, boolean>>; trial?: boolean }) {
   const tools = singleTools(flags)
   const names = tools.map((t) => t.name)
+  const defaultTool = defaultSingleToolId(flags)
   const [user, setUser] = useState<{ id: string; email?: string | null } | null>(null)
   const [billing, setBilling] = useState<Billing>('monthly')
-  const [tool, setTool] = useState<Exclude<SoldKey, 'all'>>(tools[0]?.id ?? 'funnels')
+  const [tool, setTool] = useState<Exclude<SoldKey, 'all'>>(defaultTool)
   useEffect(() => {
     createClient().auth.getUser().then(({ data }) => data.user && setUser({ id: data.user.id, email: data.user.email }))
   }, [])
@@ -79,7 +60,7 @@ export function PricingPlans({ flags = {}, trial = false }: { flags?: Partial<Re
               <li key={f} className="flex gap-2"><Check className="h-5 w-5 shrink-0 text-primary" />{f}</li>
             ))}
           </ul>
-          {cta(tool, `Get ${(tools.find((t) => t.id === tool) ?? tools[0]).name}`, false)}
+          {cta(tool, `Get ${(tools.find((t) => t.id === tool) ?? tools.find((t) => t.id === defaultTool) ?? tools[0]).name}`, false)}
         </div>
         <div className="relative flex flex-col rounded-2xl border-2 border-primary bg-primary/10 p-6 shadow-[0_0_60px_-20px] shadow-primary">
           <span className="absolute -top-3 left-6 rounded-full bg-primary px-3 py-0.5 text-xs font-bold text-primary-foreground">Recommended</span>

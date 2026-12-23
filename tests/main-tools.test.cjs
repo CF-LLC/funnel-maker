@@ -30,7 +30,7 @@ test('home shows Main tools row and All tools = rest; pricing list has Main tool
   assert.match(list, />All tools</)
 })
 test('single-tool dropdown leads with main tools; prices unchanged', () => {
-  const pp = read('components/pricing-plans.tsx')
+  const pp = read('lib/pricing-single.ts')
   assert.ok(pp.indexOf("id: 'dataremoval'") < pp.indexOf("id: 'funnels'"))
   const plans = jiti('../lib/plans.ts')
   assert.equal(plans.TOOL_PRICE.monthly, '$12'); assert.equal(plans.TOOL_PRICE.yearly, '$99')
