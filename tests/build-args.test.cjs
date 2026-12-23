@@ -33,7 +33,7 @@ test('every NEXT_PUBLIC_* used in code is an ARG+ENV in the Dockerfile and a bui
 test('CRM is in plans and gated in the Single dropdown', () => {
   const plans = fs.readFileSync(path.join(root, 'lib/plans.ts'), 'utf8');
   assert.match(plans, /crm: \{ monthly: process\.env\.NEXT_PUBLIC_STRIPE_LINK_CRM_MONTHLY, yearly: process\.env\.NEXT_PUBLIC_STRIPE_LINK_CRM_YEARLY \}/);
-  const pp = fs.readFileSync(path.join(root, 'components/pricing-plans.tsx'), 'utf8');
+  const pp = fs.readFileSync(path.join(root, 'lib/pricing-single.ts'), 'utf8');
   assert.match(pp, /GATED: readonly string\[\] = \['crm', 'emaillist', 'downloads', 'portal', 'approvals', 'changelog', 'time', 'expenses', 'reports', 'paid'\]/);
   assert.match(plans, /emaillist: \{ monthly: process\.env\.NEXT_PUBLIC_STRIPE_LINK_EMAILLIST_MONTHLY, yearly: process\.env\.NEXT_PUBLIC_STRIPE_LINK_EMAILLIST_YEARLY \}/);
   assert.match(plans, /downloads: \{ monthly: process\.env\.NEXT_PUBLIC_STRIPE_LINK_DOWNLOADS_MONTHLY, yearly: process\.env\.NEXT_PUBLIC_STRIPE_LINK_DOWNLOADS_YEARLY \}/);

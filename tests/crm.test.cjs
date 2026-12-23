@@ -95,7 +95,7 @@ test('registry: crm is a sold tool, protected, and hidden from public surfaces u
   if (!['1', 'true'].includes(String(process.env.NEXT_PUBLIC_CRM_ENABLED || '').toLowerCase())) {
     assert.ok(!reg.PUBLIC_TOOLS.some((x) => x.id === 'crm')); assert.ok(!reg.toolsInRow('all').some((x) => x.id === 'crm'))
   }
-  const pricing = fs.readFileSync(path.join(root, 'components/pricing-plans.tsx'), 'utf8')
+  const pricing = fs.readFileSync(path.join(root, 'lib/pricing-single.ts'), 'utf8')
   // CRM is sold at the standing price but only listed when the launch flag is on.
   assert.match(pricing, /GATED: readonly string\[\] = \['crm', 'emaillist', 'downloads', 'portal', 'approvals', 'changelog', 'time', 'expenses', 'reports', 'paid'\]/)
 })
