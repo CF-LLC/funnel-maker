@@ -47,16 +47,17 @@ test('banned strings absent from v2 copy', () => {
     const s = allCopy(trial)
     for (const bad of ['Client list', 'CRM', 'Client page', 'Doc Chaser', 'Trusted by', 'customers']) assert.ok(!s.includes(bad), bad)
   }
-  // No tool-count claim on pricing or FAQ (the only number-of-things allowed is "Six free tools").
+  // No tool-count claim on pricing or FAQ (the only number-of-things allowed is "Seven free tools").
   const priceAndFaq = JSON.stringify([v2.pricingLine(true), v2.faqs(true)])
-  assert.doesNotMatch(priceAndFaq.replace('Six free tools', ''), /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\+? (paid |pro |)tools\b/i)
-  assert.match(JSON.stringify(v2.faqs(true)), /Six free tools need no signup/)
+  assert.doesNotMatch(priceAndFaq.replace('Seven free tools', ''), /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\+? (paid |pro |)tools\b/i)
+  assert.match(JSON.stringify(v2.faqs(true)), /Seven free tools need no signup/)
 })
 
-test('"six free tools" matches the real free tool list', () => {
+test('"seven free tools" matches the real free tool list', () => {
   const { FREE_TOOLS } = jiti('../lib/free-tools/registry.ts')
-  assert.equal(FREE_TOOLS.length, 6)
+  assert.equal(FREE_TOOLS.length, 7)
   assert.ok(FREE_TOOLS.some((t) => t.slug === 'late-invoice-kit'))
+  assert.ok(FREE_TOOLS.some((t) => t.slug === 'tax-set-aside-calculator'))
 })
 
 test('pricing is the locked constants', () => {
@@ -78,6 +79,20 @@ test('jobs use the final names and hide tools that are not live', () => {
   const on = v2.jobsFor({ crm: true, portal: true, paid: true })
   assert.ok(on[1].items.some((i) => i.name === 'Clients'))
   assert.match(JSON.stringify(v2.FITS), /one Clients page/)
+})
+
+test('every homepage job chip links to a real /tools landing page', () => {
+  const { LANDINGS, landingPath } = jiti('../lib/landing/registry.ts')
+  const slugs = new Set(LANDINGS.map((l) => landingPath(l.slug)))
+  const items = v2.JOBS.flatMap((j) => j.items)
+  assert.ok(items.length >= 17)
+  for (const i of items) {
+    assert.ok(i.href, i.name)
+    assert.ok(slugs.has(i.href), `${i.name} -> ${i.href}`)
+  }
+  for (const name of ['Sales page maker', 'Review collector', 'Quote maker', 'Sign-off link', 'Extras tracker', 'Payment checker', 'Time tracker', 'Expense tracker', 'Client report']) {
+    assert.ok(items.some((i) => i.name === name && i.href), name)
+  }
 })
 
 test('tracking events wired with the exact names via trackEvent and accepted by the beacon', () => {
@@ -106,8 +121,8 @@ test('SEO: "/" with homepage_v2 on is indexable with canonical https://saasnatio
   assert.match(read('app/home-v2/page.tsx'), /robots: \{ index: false, follow: false \}/)
 })
 
-test('free tools section says "six free tools" in visible copy', () => {
+test('free tools section says "seven free tools" in visible copy', () => {
   const src = read('components/home/v2/home-v2.tsx')
-  assert.match(src, />Try one of our six free tools</)
+  assert.match(src, />Try one of our seven free tools</)
   assert.match(src, />No signup, nothing stored\.</)
 })

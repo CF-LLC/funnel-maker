@@ -309,3 +309,46 @@ test('late invoice kit: days late, fee math, reminders (no send), guide + sitema
   assert.ok(fs.existsSync(path.join(root, 'app/guides/overdue-invoice-email-templates/page.tsx')))
   assert.equal(jiti('../lib/acquisition/core.ts').cleanRef('latekit'), 'latekit')
 })
+
+const tax = jiti('../lib/free-tools/tax-set-aside.ts')
+test('tax set-aside: 2026 single filer hand-checked example', () => {
+  const r = tax.calcTaxSetAside({ revenue: 80000, expenses: 12000, filingStatus: 'single', stateRatePct: 5 })
+  close(r.netProfit, 68000)
+  const seBase = 68000 * 0.9235
+  close(r.seTax, seBase * 0.153)
+  close(r.halfSeDeduction, r.seTax / 2)
+  close(r.agi, 68000 - r.seTax / 2)
+  assert.equal(r.standardDeduction, 16100)
+  close(r.taxableIncome, r.agi - 16100)
+  close(r.federalIncomeTax, tax.federalIncomeTax(r.taxableIncome, 'single'))
+  close(r.stateIncomeTax, r.agi * 0.05)
+  close(r.totalTax, r.seTax + r.federalIncomeTax + r.stateIncomeTax)
+  close(r.quarterlyPayment, r.totalTax / 4)
+  close(r.setAsidePct, (r.totalTax / 80000) * 100)
+  assert.ok(r.totalTax > 10000 && r.totalTax < 25000)
+})
+
+test('tax set-aside: MFJ pays less federal income tax than single on the same profit', () => {
+  const base = { revenue: 90000, expenses: 10000, stateRatePct: 0 }
+  const single = tax.calcTaxSetAside({ ...base, filingStatus: 'single' })
+  const mfj = tax.calcTaxSetAside({ ...base, filingStatus: 'mfj' })
+  assert.ok(mfj.federalIncomeTax < single.federalIncomeTax)
+  assert.equal(mfj.standardDeduction, 32200)
+})
+
+test('tax set-aside: no SE tax under $400 profit; expenses above revenue clamp to zero', () => {
+  const low = tax.calcTaxSetAside({ revenue: 300, expenses: 0, filingStatus: 'single', stateRatePct: 5 })
+  assert.equal(low.seTax, 0)
+  const z = tax.calcTaxSetAside({ revenue: 1000, expenses: 5000, filingStatus: 'hoh', stateRatePct: 5 })
+  assert.equal(z.netProfit, 0); assert.equal(z.totalTax, 0); assert.equal(z.setAsidePct, 0)
+})
+
+test('tax set-aside calculator never stores data and stays an estimate', () => {
+  const src = ['components/free-tools/tax-set-aside-calculator.tsx', 'lib/free-tools/tax-set-aside.ts', 'app/free-tools/tax-set-aside-calculator/page.tsx'].map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n')
+  assert.doesNotMatch(src, /localStorage|sessionStorage|indexedDB|fetch\(|supabase|document\.cookie/)
+  assert.match(src, /not tax advice/)
+  assert.match(src, /expense-tracker/)
+  assert.match(src, /simple-invoice-tool-for-coaches/)
+  assert.ok(sitemap().some((e) => e.url.endsWith('/free-tools/tax-set-aside-calculator')))
+  assert.ok(fs.existsSync(path.join(root, 'app/free-tools/tax-set-aside-calculator/page.tsx')))
+})

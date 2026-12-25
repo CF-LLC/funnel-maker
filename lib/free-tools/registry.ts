@@ -86,6 +86,17 @@ export const FREE_TOOLS: FreeTool[] = [
     colors: ['#f43f5e', '#f97316'],
     emoji: '⏰',
   },
+  {
+    slug: 'tax-set-aside-calculator',
+    name: 'Tax set-aside calculator',
+    title: 'Free Tax Set-Aside Calculator for Freelancers',
+    h1: 'Tax set-aside calculator',
+    description: 'Free tax set-aside calculator for US freelancers: estimate self-employment, federal and state tax, and how much to save from each invoice. No signup.',
+    blurb: 'Revenue, expenses, filing status and state rate in. Set-aside, per-invoice % and quarterly amount out.',
+    feeds: { name: 'Expenses', href: '/tools/expense-tracker' },
+    colors: ['#d97706', '#059669'],
+    emoji: '🧮',
+  },
 ]
 
 export const freeToolPath = (slug: string) => `${FREE_TOOLS_PATH}/${slug}`

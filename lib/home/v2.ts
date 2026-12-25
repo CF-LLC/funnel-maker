@@ -19,17 +19,17 @@ export type Job = { id: string; title: string; benefit: string; items: Item[]; c
 // Tool chips map plain names to real tools; `flag` = launch flag (hidden if that tool is not live).
 export const JOBS: Job[] = [
   { id: 'get_clients', title: 'Get clients', benefit: 'Turn visitors into booked calls and leads.', cta: 'Get more clients', href: '/auth/register', items: [
-    { name: 'Sales page maker', tool: 'funnels' }, { name: 'Bio link page', tool: 'linkinbio', href: landingPath('link-in-bio') },
+    { name: 'Sales page maker', tool: 'funnels', href: landingPath('sales-page-maker') }, { name: 'Bio link page', tool: 'linkinbio', href: landingPath('link-in-bio') },
     { name: 'Intake form', tool: 'forms', href: landingPath('intake-form-for-coaching-clients') }, { name: 'Booking page', tool: 'booking', href: landingPath('booking-page-without-calendly') },
-    { name: 'Email list', tool: 'emaillist', flag: 'emaillist', href: landingPath('email-list') }, { name: 'Review collector', tool: 'testimonials' }] },
+    { name: 'Email list', tool: 'emaillist', flag: 'emaillist', href: landingPath('email-list') }, { name: 'Review collector', tool: 'testimonials', href: landingPath('review-collector') }] },
   { id: 'win_work', title: 'Win work', benefit: 'Send a quote they can accept online, then keep every client on one Clients page.', cta: 'Send a quote', href: '/auth/register', items: [
-    { name: 'Quote maker', tool: 'proposals' }, { name: 'Clients', tool: 'crm', flag: 'crm', href: landingPath('client-list') }, { name: 'Client portal', tool: 'portal', flag: 'portal', href: landingPath('client-portal') }] },
+    { name: 'Quote maker', tool: 'proposals', href: landingPath('quote-maker') }, { name: 'Clients', tool: 'crm', flag: 'crm', href: landingPath('client-list') }, { name: 'Client portal', tool: 'portal', flag: 'portal', href: landingPath('client-portal') }] },
   { id: 'deliver', title: 'Deliver', benefit: 'Get a clear yes on drafts and get paid for extras.', cta: 'Share work for sign-off', href: '/auth/register', items: [
     { name: 'Client portal', tool: 'portal', flag: 'portal', href: landingPath('client-portal') }, { name: 'Download store', tool: 'downloads', flag: 'downloads', href: landingPath('sell-digital-downloads-with-stripe') },
-    { name: 'Sign-off link', tool: 'approvals', flag: 'approvals' }, { name: 'Extras tracker', tool: 'changelog', flag: 'changelog' }] },
+    { name: 'Sign-off link', tool: 'approvals', flag: 'approvals', href: landingPath('sign-off-link') }, { name: 'Extras tracker', tool: 'changelog', flag: 'changelog', href: landingPath('extras-tracker') }] },
   { id: 'get_paid', title: 'Get paid', benefit: 'Bill the job, bill your hours and costs, see who paid.', cta: 'Send an invoice', href: '/auth/register', items: [
-    { name: 'Invoice maker', tool: 'invoices', href: landingPath('simple-invoice-tool-for-coaches') }, { name: 'Payment checker', tool: 'paid', flag: 'paid' },
-    { name: 'Time tracker', tool: 'time', flag: 'timetracking' }, { name: 'Expense tracker', tool: 'expenses', flag: 'expenses' }, { name: 'Client report', tool: 'reports', flag: 'reports' }] },
+    { name: 'Invoice maker', tool: 'invoices', href: landingPath('simple-invoice-tool-for-coaches') }, { name: 'Payment checker', tool: 'paid', flag: 'paid', href: landingPath('payment-checker') },
+    { name: 'Time tracker', tool: 'time', flag: 'timetracking', href: landingPath('time-tracker') }, { name: 'Expense tracker', tool: 'expenses', flag: 'expenses', href: landingPath('expense-tracker') }, { name: 'Client report', tool: 'reports', flag: 'reports', href: landingPath('client-report') }] },
 ]
 
 export const jobsFor = (flags: Record<string, boolean>): Job[] => JOBS.map((j) => ({ ...j, items: j.items.filter((i) => !i.flag || flags[i.flag]) }))
@@ -55,7 +55,7 @@ export const pricingLine = (trial: boolean) => ({
 })
 
 export const faqs = (trial: boolean): [string, string][] => [
-  ['Is there a free plan?', `No. Six free tools need no signup.${trial ? ' Paid monthly plans start with a 7-day free trial.' : ''}`],
+  ['Is there a free plan?', `No. Seven free tools need no signup.${trial ? ' Paid monthly plans start with a 7-day free trial.' : ''}`],
   ['Do I have to buy everything?', `No. Pick one tool for ${TOOL_PRICE.monthly}/mo, or get All Access for ${ALL_ACCESS_PRICE.monthly}/mo if you use three or more.`],
   ['How do clients use it?', 'They open a private link, with no account needed. See the demos: client portal, extras tracker and sign-off link.'],
   ['How do I get paid?', 'Invoices use your own Stripe Payment Link, so the money goes to your Stripe account.'],

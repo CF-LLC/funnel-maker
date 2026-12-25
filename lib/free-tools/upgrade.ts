@@ -8,6 +8,7 @@ const MAP: Record<string, { toolName: string; heading: string; body: string }> =
   'utm-builder': { toolName: 'Funnel Maker', heading: 'Send tagged links to a page that converts', body: 'Funnel Maker lets you build a simple landing page with a lead form, so your tagged traffic has somewhere to land.' },
   'qr-code-generator': { toolName: 'Link-in-bio', heading: 'Point your QR code at a page you can edit', body: 'Link-in-bio gives you one page for all your links, so you can change where people land without reprinting the code.' },
   'email-signature-generator': { toolName: 'Email list', heading: 'Turn replies into an email list', body: 'Email list lets you collect subscribers with a signup form and keep them in one place.' },
+  'tax-set-aside-calculator': { toolName: 'Expenses', heading: 'Keep the receipts behind your set-aside', body: 'Expenses logs business costs with receipts, and Invoices keeps the income those taxes are based on. Use both so the numbers you set aside match the work you billed.' },
 }
 export function upgradeFor(slug: string) {
   const u = MAP[slug] ?? { toolName: 'Each tool', heading: 'Save your work with SaaS Nation', body: 'A SaaS Nation account keeps your work saved in one place.' }
