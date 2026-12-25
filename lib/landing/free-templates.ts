@@ -35,6 +35,7 @@ export const FREE_TEMPLATES: FreeTemplate[] = [
     description: 'A free, copy-paste timesheet for freelancers: log hours by client and project, total them, and turn them into an invoice line. No signup.',
     tool: 'Time tracking',
     tagline: 'Track hours by client and project, then turn unbilled time into an invoice.',
+    landing: 'time-tracker',
     intro: 'Time tracking for freelancers only has to answer three questions: who was the work for, what was it, and how long did it take. Copy the timesheet below into a spreadsheet or a notes app and fill in one row per block of work.',
     templates: [
       { heading: 'Weekly timesheet', body: `Timesheet: [Your name]   Week of: [date]
@@ -61,6 +62,7 @@ Billable hours this week, Client B: [total]` },
     description: 'A free scope change form for freelancers: describe the extra request, price it, note the deadline impact and get a clear client yes or no in writing.',
     tool: 'Change log',
     tagline: 'Log extra client requests, get a clear OK or no on each, and bill the approved extras.',
+    landing: 'extras-tracker',
     intro: 'A scope change form turns “could you also…” into a clear, priced decision before you start the extra work. Copy the form below and send it whenever a request falls outside what you agreed.',
     templates: [
       { heading: 'Scope change request', body: `SCOPE CHANGE REQUEST #[number]
@@ -96,6 +98,7 @@ Name: ____________________   Date: ____________` },
     description: 'A free design approval form: version number, what is being approved, a clear Approve or Request changes choice and room for comments.',
     tool: 'Approval link',
     tagline: 'Send one private link, get comments and a clear Approve or Request changes on each version.',
+    landing: 'sign-off-link',
     intro: 'Most approval delays come from vague feedback on the wrong version. A short approval form fixes both: it names the exact version and asks for one of two answers.',
     templates: [
       { heading: 'Design approval form', body: `DESIGN APPROVAL
@@ -127,6 +130,7 @@ Note: changes requested after approval may be handled as a new scope change.` },
     description: 'A free freelance proposal template: the problem, your approach, line items with prices, timeline, terms and a clear next step to accept.',
     tool: 'Proposals',
     tagline: 'Proposals with line items, a public accept page, and one-click invoices.',
+    landing: 'quote-maker',
     intro: 'A good freelance proposal is short. It shows you understood the problem, says exactly what you will deliver and what it costs, and makes it easy to say yes.',
     templates: [
       { heading: 'Proposal', body: `PROPOSAL: [Project name]
@@ -169,6 +173,7 @@ Accepted by: ____________________   Date: ____________` },
     description: 'Free, copy-paste emails to ask a happy client for a testimonial, plus three prompts that help them write something specific.',
     tool: 'Testimonials',
     tagline: 'Collect reviews at one link, approve them, and show them on funnels, Link-in-bio and proposals.',
+    landing: 'review-collector',
     intro: 'The best time to ask for a testimonial is right after a client says thanks. Make it easy: one short email, a few prompts, and permission to use their name.',
     templates: [
       { heading: 'The ask', body: `Subject: Quick favour?
@@ -199,6 +204,7 @@ Thank you!
     description: 'A free expense tracker template for freelancers: one row per expense with category, receipt and whether a client should be billed for it.',
     tool: 'Expenses',
     tagline: 'Log business expenses with receipts, see where the money goes, and bill clients for what they owe.',
+    landing: 'expense-tracker',
     intro: 'A simple expense log, kept as you go, saves hours at the end of the month and makes sure you bill clients for costs they agreed to cover. Copy the columns below into a spreadsheet.',
     templates: [
       { heading: 'Expense log', body: `Date       | Vendor        | Description             | Category        | Amount  | Paid with  | Receipt? | Client to bill
@@ -220,6 +226,7 @@ Monthly total: $[total]      To bill clients this month: $[total]` },
     description: 'A free monthly client report template for freelancers and agencies: results, work done, what is next and what you need from the client.',
     tool: 'Report kit',
     tagline: 'Monthly client reports with your numbers, charts and screenshots, on one private link and a PDF.',
+    landing: 'client-report',
     intro: 'Retainer clients stay when they can see what they are paying for. A one-page monthly report does that. Fill in your own real numbers; keep it short.',
     templates: [
       { heading: 'Monthly report', body: `[Client] – Monthly report, [Month Year]
@@ -255,6 +262,7 @@ Prepared by: [You]
     description: 'A free checklist for freelancers to match money in from a bank statement to open invoices, spot what is still unpaid and follow up.',
     tool: 'Paid?',
     tagline: 'Drop in a bank CSV and match money in to your open invoices. Your bank file never leaves your browser.',
+    landing: 'payment-checker',
     intro: 'If clients pay by bank transfer, it is easy to lose track of which invoice a deposit was for. Run this checklist once a week.',
     templates: [
       { heading: 'Weekly payment check', body: `PAYMENT CHECK – week of [date]
@@ -488,6 +496,7 @@ Your links
     description: 'A free, section-by-section sales page outline for coaches and course creators, from headline to FAQ and a single call to action.',
     tool: 'Funnel Maker',
     tagline: 'Build, preview and publish sales funnels from templates.',
+    landing: 'sales-page-maker',
     intro: 'Most sales pages follow the same order because it matches how people decide. Fill in each section below in plain words, then cut anything that doesn’t help the reader decide.',
     templates: [
       { heading: 'Sales page outline', body: `1. HEADLINE

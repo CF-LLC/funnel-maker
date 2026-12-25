@@ -5,7 +5,7 @@ import { faqJsonLd, type Faq } from '@/lib/landing/registry'
 import { breadcrumbLd, ldHtml } from '@/lib/seo/schema'
 
 /** Static marketing page layout (matches guides). FAQ JSON-LD is built from the exact visible FAQ text. */
-export function LandingShell({ eyebrow, h1, description, colors, faqs, children, crumbs = [], ld = [] }: { eyebrow: string; h1: string; description: string; colors: [string, string]; faqs: Faq[]; children: React.ReactNode; crumbs?: { name: string; path: string }[]; ld?: Record<string, unknown>[] }) {
+export function LandingShell({ eyebrow, h1, description, colors, faqs, children, crumbs = [], ld = [], primaryHref = '/pricing', primaryLabel = 'See pricing' }: { eyebrow: string; h1: string; description: string; colors: [string, string]; faqs: Faq[]; children: React.ReactNode; crumbs?: { name: string; path: string }[]; ld?: Record<string, unknown>[]; primaryHref?: string; primaryLabel?: string }) {
   const faqLd = ldHtml(faqJsonLd(faqs))
   const extra = [...(crumbs.length ? [breadcrumbLd(crumbs)] : []), ...ld]
   return (
@@ -22,7 +22,7 @@ export function LandingShell({ eyebrow, h1, description, colors, faqs, children,
             <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">{h1}</h1>
             <p className="mt-3 text-zinc-300">{description}</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/pricing" className="rounded-full bg-violet-600 px-5 py-2 text-sm font-semibold text-white hover:bg-violet-500">See pricing</Link>
+              <Link href={primaryHref} className="rounded-full bg-violet-600 px-5 py-2 text-sm font-semibold text-white hover:bg-violet-500">{primaryLabel}</Link>
               <Link href="/free-tools" className="rounded-full border border-white/15 px-5 py-2 text-sm font-semibold hover:border-white/40">Free tools</Link>
             </div>
           </div>

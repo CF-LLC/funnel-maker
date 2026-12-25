@@ -16,6 +16,14 @@ test('landing + compare pages: in sitemap, public, honest copy', () => {
   const src = [fs.readFileSync(path.join(root, 'lib/landing/registry.ts'), 'utf8'), fs.readFileSync(path.join(root, "app/compare/[slug]/page.tsx"), "utf8")].join('\n')
   assert.doesNotMatch(src, /within 24|24 ?hours/i)
   for (const l of LANDINGS) assert.ok(l.description.length <= 170, l.slug)
+  assert.equal(LANDINGS.length, 17)
+  for (const slug of ['sales-page-maker', 'review-collector', 'quote-maker', 'sign-off-link', 'extras-tracker', 'payment-checker', 'time-tracker', 'expense-tracker', 'client-report']) {
+    assert.ok(LANDINGS.some((l) => l.slug === slug), slug)
+  }
+  const page = fs.readFileSync(path.join(root, 'app/tools/[slug]/page.tsx'), 'utf8')
+  assert.match(page, /Start 7-day free trial/)
+  assert.match(page, /TRIAL_NOTE/)
+  assert.match(page, /isFeatureEnabled\(TRIAL_FLAG\)/)
 })
 
 test('/free-tools/late-invoice redirects permanently to the kit; kit uses draft title', async () => {

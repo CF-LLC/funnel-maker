@@ -11,7 +11,7 @@ export const PRICING_TITLE = 'Pricing | SaaS Nation, software as a service'
 export const HOME_TITLE = 'Simple online software tools for small business | SaaS Nation (software as a service)'
 export const HOME_DESCRIPTION = 'SaaS Nation is software as a service for small business: 18 simple tools for coaches, creators and solo businesses, including invoices, proposals, booking, forms, a client list, an email list, digital downloads and a client portal. $12/mo per tool or $29/mo for All Access, plus free no-signup tools.'
 export const PRICING_DESCRIPTION = 'SaaS Nation (software as a service) pricing: each tool is $12/mo or $99/yr; All Access to all 18 tools is $29/mo or $249/yr. Buying a plan gives you access right away. 14-day money-back guarantee.'
-export const FREE_TOOLS_DESCRIPTION = 'Free online tools from SaaS Nation (software as a service) for freelancers, coaches and small businesses: invoice generator, late invoice kit, hourly rate calculator, UTM builder, QR code and email signature generators. No signup, they run in your browser.'
+export const FREE_TOOLS_DESCRIPTION = 'Free online tools from SaaS Nation (software as a service) for freelancers, coaches and small businesses: invoice generator, late invoice kit, hourly rate calculator, tax set-aside calculator, UTM builder, QR code and email signature generators. No signup, they run in your browser.'
 
 export const FREE_TEMPLATES_DESCRIPTION = 'Free copy-paste templates for freelancers and coaches: timesheet, scope change form, proposal, intake form, client report, payment terms and more. No signup.'
 
@@ -21,7 +21,7 @@ export function ogCards(): OgCard[] {
   return [
     { path: '/', eyebrow: 'SaaS Nation', title: 'Simple online software tools for small business', subtitle: '18 tools: invoices, booking, forms, client list, email list, downloads and more. $12/mo per tool or $29/mo for all.', colors: ['#7c3aed', '#db2777'] },
     { path: '/pricing', eyebrow: 'Pricing', title: '$12/mo per tool. $29/mo for all 18.', subtitle: 'Or $99/yr per tool, $249/yr All Access. Access right away, 14-day money-back guarantee.', colors: ['#059669', '#0ea5e9'] },
-    { path: '/free-tools', eyebrow: 'Free tools', title: 'Free tools, no signup', subtitle: 'Invoice generator, late invoice kit, rate calculator, UTM builder, QR codes and email signatures.', colors: ['#f59e0b', '#ef4444'] },
+    { path: '/free-tools', eyebrow: 'Free tools', title: 'Free tools, no signup', subtitle: 'Invoice generator, late invoice kit, rate calculator, tax set-aside calculator, UTM builder, QR codes and email signatures.', colors: ['#f59e0b', '#ef4444'] },
     ...FREE_TOOLS.map((t) => ({ path: freeToolPath(t.slug), eyebrow: 'Free tool · no signup', title: t.h1.replace(/^./, (c) => c.toUpperCase()), subtitle: t.blurb, colors: t.colors })),
     ...LANDINGS.map((l) => ({ path: `${LANDING_PATH}/${l.slug}`, eyebrow: `SaaS Nation ${l.tool}`, title: l.h1, subtitle: '$12/mo or $99/yr, or every tool for $29/mo.', colors: l.colors })),
     ...COMPARES.map((c) => ({ path: `${COMPARE_PATH}/${c.slug}`, eyebrow: 'Comparison', title: c.h1, subtitle: c.ogSubtitle, colors: c.colors })),
