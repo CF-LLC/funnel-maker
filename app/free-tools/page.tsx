@@ -3,9 +3,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Navbar } from '@/components/nav/navbar'
 import { Footer } from '@/components/nav/footer'
-import { FREE_TOOLS, freeToolPath } from '@/lib/free-tools/registry'
+import { FreeToolsGrid } from '@/components/free-tools/free-tools-grid'
+import { isTaxPromoActive } from '@/lib/free-tools/seasonal'
 
 export const metadata: Metadata = pageMeta({ title: 'Free Tools – No Signup, Browser-Only (software as a service)', description: FREE_TOOLS_DESCRIPTION, path: '/free-tools' })
+
+// Check the date on every request so the seasonal feature expires without a redeploy.
+export const dynamic = 'force-dynamic'
 
 export default function FreeToolsIndex() {
   return (
@@ -20,23 +24,7 @@ export default function FreeToolsIndex() {
             <p className="mt-4 max-w-2xl text-zinc-300">Small, fast tools that run in your browser. No account, no pop-ups, and nothing you type is stored.</p>
           </div>
         </section>
-        <div className="container mx-auto grid gap-5 px-4 py-10 sm:grid-cols-2 lg:grid-cols-3">
-          {FREE_TOOLS.map((t) => (
-            <Link key={t.slug} href={freeToolPath(t.slug)} className="group relative overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 shadow-xl transition hover:-translate-y-1 hover:border-white/25">
-              <div className="relative h-40 overflow-hidden" style={{ background: `linear-gradient(135deg, ${t.colors[0]}, ${t.colors[1]})` }}>
-                <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.35),transparent_55%)]" />
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent" />
-                <span aria-hidden className="absolute bottom-3 left-4 text-5xl drop-shadow-lg transition group-hover:scale-110">{t.emoji}</span>
-                <span className="absolute right-3 top-3 rounded-full bg-black/40 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Free</span>
-              </div>
-              <div className="p-5">
-                <h2 className="text-lg font-bold">{t.name}</h2>
-                <p className="mt-1 text-sm text-zinc-400">{t.blurb}</p>
-                <span className="mt-4 inline-block text-sm font-semibold text-violet-300 group-hover:text-white">Open tool →</span>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <FreeToolsGrid initialTaxPromo={isTaxPromoActive()} />
 <section className="container mx-auto max-w-3xl px-4 pb-12">
           <h2 className="mb-4 text-2xl font-bold">FAQ</h2>
           <div className="divide-y divide-white/10 rounded-2xl border border-white/10">
