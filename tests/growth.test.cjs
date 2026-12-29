@@ -44,13 +44,15 @@ test('beacon: Do-Not-Track respected; never runs on client-facing pages; no PII'
 })
 
 test('guides: static, indexable, canonical, in the sitemap; honest copy', () => {
-  assert.equal(G.GUIDES.length, 4)
+  assert.equal(G.GUIDES.length, 5)
   const sm = read('app/sitemap.ts'); assert.match(sm, /GUIDES\.map/)
   for (const g of G.GUIDES) {
     const s = read(`app/guides/${g.slug}/page.tsx`)
     assert.match(s, /canonical: guidePath\(g\.slug\)/); assert.doesNotMatch(s, /index: false|noindex|force-dynamic/)
     assert.match(g.tool.href, /^\/pricing/); assert.match(g.freeTool.href, /^\/free-tools\//)
-    assert.doesNotMatch(s, /\d+%|testimonial|trusted by|thousands of/i)
+    // The tax guide explains statutory tax rates and the common savings rule of thumb.
+    const copy = g.slug === 'january-15-estimated-tax-payment' ? s.replace(/\b(?:25–30|90|100|110)%/g, '') : s
+    assert.doesNotMatch(copy, /\d+%|testimonial|trusted by|thousands of/i)
     assert.doesNotMatch(s.replace(/doesn’t send (emails|reminders)[^.]*\.|isn’t an e-signature tool/g, ''), /reminder|e-sign|we host/i)
   }
 })

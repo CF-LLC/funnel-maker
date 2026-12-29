@@ -1,6 +1,8 @@
 // Share-card (Open Graph / Twitter) registry: one 1200x630 PNG per public marketing page, rendered at build time by /og/<path>.png.
 import type { Metadata } from 'next'
 import { FREE_TOOLS, freeToolPath } from '@/lib/free-tools/registry'
+import { getGuide, guidePath } from '@/lib/guides/registry'
+import { TAX_GUIDE_SLUG } from '@/lib/free-tools/seasonal'
 import { LANDINGS, COMPARES, LANDING_PATH, COMPARE_PATH } from '@/lib/landing/registry'
 import { FREE_TEMPLATES, FREE_TEMPLATES_PATH, freeTemplatePath } from '@/lib/landing/free-templates'
 
@@ -18,7 +20,9 @@ export const FREE_TEMPLATES_DESCRIPTION = 'Free copy-paste templates for freelan
 export type OgCard = { path: string; title: string; subtitle: string; colors: [string, string]; eyebrow: string }
 
 export function ogCards(): OgCard[] {
+  const taxGuide = getGuide(TAX_GUIDE_SLUG)!
   return [
+    { path: guidePath(taxGuide.slug), eyebrow: 'Guide · US estimated taxes', title: taxGuide.h1, subtitle: 'The 2026 fourth estimated tax payment, how much to save, and IRS safe harbor rules.', colors: taxGuide.colors },
     { path: '/', eyebrow: 'SaaS Nation', title: 'Simple online software tools for small business', subtitle: '18 tools: invoices, booking, forms, client list, email list, downloads and more. $12/mo per tool or $29/mo for all.', colors: ['#7c3aed', '#db2777'] },
     { path: '/pricing', eyebrow: 'Pricing', title: '$12/mo per tool. $29/mo for all 18.', subtitle: 'Or $99/yr per tool, $249/yr All Access. Access right away, 14-day money-back guarantee.', colors: ['#059669', '#0ea5e9'] },
     { path: '/free-tools', eyebrow: 'Free tools', title: 'Free tools, no signup', subtitle: 'Invoice generator, late invoice kit, rate calculator, tax set-aside calculator, UTM builder, QR codes and email signatures.', colors: ['#f59e0b', '#ef4444'] },

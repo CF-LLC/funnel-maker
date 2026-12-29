@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Navbar } from '@/components/nav/navbar'
 import { Footer } from '@/components/nav/footer'
+import { isTaxPromoActive, TAX_GUIDE_SLUG } from '@/lib/free-tools/seasonal'
 import { GUIDES, GUIDES_PATH, guidePath } from '@/lib/guides/registry'
 
 export const metadata: Metadata = {
@@ -10,7 +11,12 @@ export const metadata: Metadata = {
   alternates: { canonical: GUIDES_PATH },
 }
 
+export const revalidate = 60
+
 export default function GuidesIndex() {
+  // Put the seasonal tax guide first through January 15, 2027 (Central Time).
+  const taxGuide = GUIDES.find((g) => g.slug === TAX_GUIDE_SLUG)!
+  const guides = isTaxPromoActive() ? [taxGuide, ...GUIDES.filter((g) => g.slug !== TAX_GUIDE_SLUG)] : GUIDES
   return (
     <div className="flex min-h-screen flex-col bg-zinc-950 text-zinc-100">
       <Navbar />
@@ -24,7 +30,7 @@ export default function GuidesIndex() {
           </div>
         </section>
         <div className="container mx-auto grid gap-5 px-4 py-10 sm:grid-cols-2 lg:grid-cols-3">
-          {GUIDES.map((g) => (
+          {guides.map((g) => (
             <Link key={g.slug} href={guidePath(g.slug)} className="group overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 shadow-xl transition hover:-translate-y-1 hover:border-white/25">
               <div aria-hidden className="h-2" style={{ background: `linear-gradient(90deg, ${g.colors[0]}, ${g.colors[1]})` }} />
               <div className="p-5">
