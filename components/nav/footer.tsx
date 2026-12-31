@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { CopyrightYear } from '@/components/copyright-year'
 import { COMPANY, COMPANY_LOCATION, SUPPORT_EMAIL } from '@/lib/site'
 
 export function Footer() {
@@ -105,7 +106,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 pt-8 border-t text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} SaaS Nation, software as a service, by {COMPANY}, {COMPANY_LOCATION}. All rights reserved.
+          © <CopyrightYear /> SaaS Nation, software as a service, by {COMPANY}, {COMPANY_LOCATION}. All rights reserved.
         </div>
       </div>
     </footer>
